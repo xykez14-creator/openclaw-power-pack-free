@@ -1,0 +1,34 @@
+{
+  "name": "openclaw-power-pack",
+  "version": "1.0.0",
+  "description": "A curated power pack of OpenClaw configurations: intelligent model management, dev team orchestration, autodev safety, and production cron patterns. Cross-platform ready.",
+  "author": "Xixin",
+  "license": "MIT",
+  "homepage": "https://github.com/yourusername/openclaw-power-pack",
+  "repository": "https://github.com/xykez14-creator/openclaw-power-pack",
+  "keywords": [
+    "openclaw",
+    "configuration",
+    "automation",
+    "cron",
+    "model-checker",
+    "best-practices"
+  ],
+  "files": [
+    "templates/",
+    "install.py",
+    "uninstall.py",
+    "README.md"
+  ],
+  "install": {
+    "type": "python",
+    "entry": "install.py",
+    "minOpenClawVersion": "0.1.0"
+  },
+  "uninstall": {
+    "type": "python",
+    "entry": "uninstall.py"
+  },
+  "postInstallMessage": "Installation complete! Check ~/.openclaw/workspace/logs/openclaw-power-pack-install.log for details. Review your MEMORY.md and cron-jobs.md to customize.",
+  "postUpdateMessage": "Update applied! Review changes in the templates and re-run any new cron jobs if needed."
+}

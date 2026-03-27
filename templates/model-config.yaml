@@ -1,0 +1,96 @@
+# Agent Model Configuration
+# Override default models for specific agents based on provider.
+
+# Global defaults used when an agent does not have a specific override.
+# These are also the fallback if the config file is missing entirely.
+default:
+  provider: openrouter
+  model: openrouter/stepfun/step-3.5-flash:free
+
+# Per-agent overrides
+agents:
+  # Example: Use a faster, cheaper model for quick scanning tasks
+  frontend-qa:
+    model: openrouter/anthropic/claude-3.5-sonnet
+
+  # Example: Use an even faster model for simple patching
+  frontend-doctor:
+    model: openrouter/anthropic/claude-3.5-haiku
+
+  # Coding agents: Use Minimax MiniMax-M2.5 via OpenRouter
+  fs-builder:
+    model: openrouter/minimax/minimax-m2.5:free
+  api-int:
+    model: openrouter/minimax/minimax-m2.5:free
+  devops:
+    model: openrouter/minimax/minimax-m2.5:free
+  data-eng:
+    model: openrouter/minimax/minimax-m2.5:free
+  docs:
+    model: openrouter/minimax/minimax-m2.5:free
+  perf:
+    model: openrouter/minimax/minimax-m2.5:free
+  legacy:
+    model: openrouter/minimax/minimax-m2.5:free
+
+  # Infrastructure & DevOps specialists (keep fast for CI/CD)
+  build_engineer:
+    model: openrouter/minimax/minimax-m2.5:free
+  dependency_manager:
+    model: openrouter/minimax/minimax-m2.5:free
+  deployment_engineer:
+    model: openrouter/minimax/minimax-m2.5:free
+  devops_engineer:
+    model: openrouter/minimax/minimax-m2.5:free
+  docker_expert:
+    model: openrouter/minimax/minimax-m2.5:free
+  kubernetes_specialist:
+    model: openrouter/minimax/minimax-m2.5:free
+  legacy_modernizer:
+    model: openrouter/minimax/minimax-m2.5:free
+  refactoring_specialist:
+    model: openrouter/minimax/minimax-m2.5:free
+  terraform_engineer:
+    model: openrouter/minimax/minimax-m2.5:free
+
+  # Architecture & Design (use high capability: Claude Sonnet)
+  api_designer:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  cloud_architect:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  graphql_architect:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  llm_architect:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  microservices_architect:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  platform_engineer:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  prompt_engineer:
+    model: openrouter/anthropic/claude-3.5-sonnet
+
+  # Review & QA (use fast but quality: Haiku for quantity, Sonnet for complex)
+  accessibility_tester:
+    model: openrouter/anthropic/claude-3.5-haiku
+  code_reviewer:
+    model: openrouter/anthropic/claude-3.5-haiku
+  qa_expert:
+    model: openrouter/anthropic/claude-3.5-sonnet
+
+  # Specialized Database & Security (use best reasoning: Sonnet)
+  database_optimizer:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  postgres_pro:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  security_auditor:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  documentation_engineer:
+    model: openrouter/anthropic/claude-3.5-sonnet
+
+  # Analysis & Reliability (Sonnet for reasoning)
+  chaos_engineer:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  incident_responder:
+    model: openrouter/anthropic/claude-3.5-sonnet
+  sre_engineer:
+    model: openrouter/anthropic/claude-3.5-sonnet

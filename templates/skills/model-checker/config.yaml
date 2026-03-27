@@ -1,0 +1,67 @@
+# Model Checker Configuration
+
+config:
+  # Default number of fallback models to return
+  default_fallback_count: 5
+
+  # Minimum health score (0-1) for a model to be considered
+  min_health_score: 0.3
+
+  # Cost sensitivity affects how much cost influences scoring
+  # low=prioritize performance, high=prioritize cheap models
+  cost_sensitivity: high  # prioritize free/cheap models for sub-agent workloads
+
+  # Weighting for each scoring component (must sum to 1.0)
+  weights:
+    capability_fit: 0.20      # Accept slightly lower capability for zero cost
+    cost_efficiency: 0.40     # Strongly favor free/cheap models
+    availability_health: 0.10
+    context_suitability: 0.05
+    preference_bonus: 0.10    # Availability priority matters more
+
+  # Hard constraints
+  constraints:
+    max_latency_ms: 30000  # Maximum acceptable latency
+    min_context_window: 4096  # Minimum context window
+    exclude_models: []  # List of model IDs to never use
+
+  # Budget pools by category (optional)
+  budget_pools:
+    coding: 50.0
+    research: 30.0
+    creative: 20.0
+    analysis: 25.0
+    security: 40.0
+    other: 10.0
+
+  # Health monitoring
+  health:
+    cache_ttl_seconds: 30
+    error_rate_threshold_degraded: 0.05
+    error_rate_threshold_unavailable: 0.10
+    latency_threshold_degraded_ms: 5000
+    latency_threshold_unavailable_ms: 10000
+    rate_limit_threshold_warning: 0.7
+    rate_limit_threshold_critical: 0.9
+    quota_remaining_warning: 0.3
+    quota_remaining_critical: 0.1
+
+  # Fallback strategy
+  fallback:
+    strategy: quality_escalation  # quality_escalation or cost_deescalation
+    respect_budget_pools: true
+    track_failure_reasons: true
+
+  # Learning and adaptation
+  learning:
+    enabled: true
+    track_task_outcomes: true
+    adjust_weights_monthly: true
+    min_samples_for_adjustment: 100
+
+  # Logging
+  logging:
+    level: INFO
+    log_assignments: true
+    log_cost_predictions: true
+    log_health_checks: false  # too verbose

@@ -1,0 +1,958 @@
+config:
+  constraints:
+    exclude_models: []
+    max_latency_ms: 30000
+    min_context_window: 4096
+  cost_sensitivity: high
+  default_fallback_count: 6
+  fallback:
+    respect_budget_pools: true
+    strategy: quality_escalation
+    track_failure_reasons: true
+  health:
+    cache_ttl_seconds: 30
+    error_rate_threshold_degraded: 0.05
+    error_rate_threshold_unavailable: 0.1
+    latency_threshold_degraded_ms: 5000
+    latency_threshold_unavailable_ms: 10000
+    quota_remaining_critical: 0.1
+    quota_remaining_warning: 0.3
+    rate_limit_threshold_critical: 0.9
+    rate_limit_threshold_warning: 0.7
+  learning:
+    adjust_weights_monthly: true
+    enabled: true
+    min_samples_for_adjustment: 100
+    track_task_outcomes: true
+  logging:
+    level: INFO
+    log_assignments: true
+    log_cost_predictions: true
+    log_health_checks: false
+  min_health_score: 0.3
+  weights:
+    availability_health: 0.2
+    capability_fit: 0.35
+    context_suitability: 0.1
+    cost_efficiency: 0.3
+    preference_bonus: 0.05
+models:
+  arcee-ai/trinity-large-preview:free:
+    availability_priority: 2
+    coding: excellent
+    context_window: 131000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: arcee-ai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  arcee-ai/trinity-mini:free:
+    availability_priority: 2
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: arcee-ai
+    rate_limit:
+      requests_per_minute: 100
+      tokens_per_minute: 50000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  cognitivecomputations/dolphin-mistral-24b-venice-edition:free:
+    availability_priority: 3
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: cognitivecomputations
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  google/gemma-3-12b-it:free:
+    availability_priority: 3
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  google/gemma-3-27b-it:free:
+    availability_priority: 2
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 100
+      tokens_per_minute: 50000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  google/gemma-3-4b-it:free:
+    availability_priority: 5
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  google/gemma-3n-e2b-it:free:
+    availability_priority: 5
+    coding: excellent
+    context_window: 8192
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  google/gemma-3n-e4b-it:free:
+    availability_priority: 5
+    coding: good
+    context_window: 8192
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  liquid/lfm-2.5-1.2b-instruct:free:
+    availability_priority: 5
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: liquid
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  liquid/lfm-2.5-1.2b-thinking:free:
+    availability_priority: 5
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: liquid
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  meta-llama/llama-3.2-3b-instruct:free:
+    availability_priority: 5
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: meta-llama
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  meta-llama/llama-3.3-70b-instruct:free:
+    availability_priority: 1
+    coding: good
+    context_window: 65536
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: meta-llama
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: high
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  minimax/minimax-m2.5:free:
+    availability_priority: 1
+    coding: good
+    context_window: 196608
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: minimax
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: high
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  mistralai/mistral-small-3.1-24b-instruct:free:
+    availability_priority: 2
+    coding: excellent
+    context_window: 128000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: mistralai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  nousresearch/hermes-3-llama-3.1-405b:free:
+    availability_priority: 5
+    coding: excellent
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nousresearch
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: high
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  nvidia/llama-nemotron-embed-vl-1b-v2:free:
+    availability_priority: 2
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: low
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: low
+    strengths:
+    - free_tier
+    - embedding_focused
+    weaknesses:
+    - rate_limited
+    - not_for_general_chat
+  nvidia/nemotron-3-nano-30b-a3b:free:
+    availability_priority: 1
+    coding: excellent
+    context_window: 256000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: high
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  nvidia/nemotron-3-super-120b-a12b:free:
+    availability_priority: 5
+    coding: excellent
+    context_window: 262144
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: high
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+  nvidia/nemotron-nano-12b-v2-vl:free:
+    availability_priority: 2
+    coding: excellent
+    context_window: 128000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  nvidia/nemotron-nano-9b-v2:free:
+    availability_priority: 3
+    coding: excellent
+    context_window: 128000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openai/gpt-oss-120b:free:
+    availability_priority: 1
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: openai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: high
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openai/gpt-oss-20b:free:
+    availability_priority: 3
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: openai
+    rate_limit:
+      requests_per_minute: 100
+      tokens_per_minute: 50000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/arcee-ai/trinity-large-preview-free:
+    availability_priority: 3
+    coding: excellent
+    context_window: 131000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: arcee-ai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/arcee-ai/trinity-mini-free:
+    availability_priority: 3
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: arcee-ai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/cognitivecomputations/dolphin-mistral-24b-venice-edition-free:
+    availability_priority: 3
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: cognitivecomputations
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/free:
+    availability_priority: 5
+    coding: fair
+    context_window: 8192
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: low
+    provider: openrouter
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: low
+    strengths:
+    - free_tier
+    - fallback_always_available
+    weaknesses:
+    - lowest_quality
+    - rate_limited
+  openrouter/google/gemma-3-12b-it-free:
+    availability_priority: 3
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/google/gemma-3-27b-it-free:
+    availability_priority: 3
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/google/gemma-3-4b-it-free:
+    availability_priority: 3
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/google/gemma-3n-e2b-it-free:
+    availability_priority: 3
+    coding: excellent
+    context_window: 8192
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/google/gemma-3n-e4b-it-free:
+    availability_priority: 3
+    coding: good
+    context_window: 8192
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: google
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/liquid/lfm-2.5-1.2b-instruct-free:
+    availability_priority: 3
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: liquid
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/liquid/lfm-2.5-1.2b-thinking-free:
+    availability_priority: 3
+    coding: good
+    context_window: 32768
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: liquid
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/meta-llama/llama-3.2-3b-instruct-free:
+    availability_priority: 3
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: meta-llama
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/meta-llama/llama-3.3-70b-instruct-free:
+    availability_priority: 3
+    coding: good
+    context_window: 65536
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: meta-llama
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/minimax/minimax-m2.5-free:
+    availability_priority: 3
+    coding: good
+    context_window: 196608
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: minimax
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/mistralai/mistral-small-3.1-24b-instruct-free:
+    availability_priority: 3
+    coding: excellent
+    context_window: 128000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: mistralai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/nousresearch/hermes-3-llama-3.1-405b-free:
+    availability_priority: 3
+    coding: excellent
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nousresearch
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/nvidia/nemotron-3-nano-30b-a3b-free:
+    availability_priority: 5
+    coding: excellent
+    context_window: 256000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/nvidia/nemotron-3-super-120b-a12b-free:
+    availability_priority: 5
+    coding: excellent
+    context_window: 262144
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/nvidia/nemotron-nano-12b-v2-vl-free:
+    availability_priority: 5
+    coding: excellent
+    context_window: 128000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/nvidia/nemotron-nano-9b-v2-free:
+    availability_priority: 5
+    coding: excellent
+    context_window: 128000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: nvidia
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/openai/gpt-oss-120b-free:
+    availability_priority: 3
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: openai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/openai/gpt-oss-20b-free:
+    availability_priority: 3
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: openai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/qwen/qwen3-4b-free:
+    availability_priority: 3
+    coding: good
+    context_window: 40960
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: qwen
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/qwen/qwen3-coder-free:
+    availability_priority: 3
+    coding: excellent
+    context_window: 262000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: qwen
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/qwen/qwen3-next-80b-a3b-instruct-free:
+    availability_priority: 3
+    coding: excellent
+    context_window: 262144
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: qwen
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/stepfun/step-3.5-flash-free:
+    availability_priority: 3
+    coding: good
+    context_window: 256000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: stepfun
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  openrouter/z-ai/glm-4.5-air-free:
+    availability_priority: 3
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: z-ai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  qwen/qwen3-4b:free:
+    availability_priority: 5
+    coding: good
+    context_window: 40960
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: qwen
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  qwen/qwen3-coder:free:
+    availability_priority: 4
+    coding: excellent
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: good
+    provider: qwen
+    rate_limit:
+      requests_per_minute: 800
+      tokens_per_minute: 60000
+    reasoning: very_good
+    strengths:
+    - free_tier
+    - specialized_for_code
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  qwen/qwen3-next-80b-a3b-instruct:free:
+    availability_priority: 2
+    coding: excellent
+    context_window: 262144
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: qwen
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
+  stepfun/step-3.5-flash:free:
+    availability_priority: 1
+    coding: good
+    context_window: 256000
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: stepfun
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: high
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+  z-ai/glm-4.5-air:free:
+    availability_priority: 2
+    coding: good
+    context_window: 131072
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    creativity: medium
+    provider: z-ai
+    rate_limit:
+      requests_per_minute: 1000
+      tokens_per_minute: 100000
+    reasoning: medium
+    strengths:
+    - free_tier
+    weaknesses:
+    - rate_limited
+    - may_have_availability_issues
